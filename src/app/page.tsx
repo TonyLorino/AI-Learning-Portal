@@ -1,65 +1,104 @@
-import Image from "next/image";
+import Link from "next/link";
+import Container from "@/components/Container";
+import InfoCard from "@/components/InfoCard";
+import SectionHeader from "@/components/SectionHeader";
+import { LEARNING_PATH, OVERVIEW_HIGHLIGHTS, ROLE_CARDS } from "@/content/site";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="space-y-20 pb-20">
+      <section className="bg-white">
+        <Container className="grid gap-10 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div className="space-y-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+              AI Learning Portal
+            </p>
+            <h1 className="text-4xl font-semibold text-slate-900 md:text-5xl">
+              Learn how AI fits into modern work, step by step.
+            </h1>
+            <p className="text-lg text-slate-600">
+              Designed for mixed technical audiences, this portal makes AI
+              approachable, practical, and safe to use today and in the future.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/overview"
+                className="rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white"
+              >
+                Start with the overview
+              </Link>
+              <Link
+                href="/chatbot"
+                className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700"
+              >
+                Ask the chatbot
+              </Link>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-amber-50 p-8 shadow-sm">
+            <SectionHeader
+              title="Your guided learning path"
+              subtitle="Start simple and progress into advanced AI systems."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <div className="mt-6 space-y-4">
+              {LEARNING_PATH.map((step) => (
+                <div
+                  key={step.id}
+                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3"
+                >
+                  <p className="text-sm font-semibold text-slate-900">
+                    {step.title}
+                  </p>
+                  <p className="text-xs text-slate-600">{step.summary}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="space-y-10">
+          <SectionHeader
+            title="AI for every role"
+            subtitle="Practical workflows and examples to help teams adopt AI responsibly."
+          />
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {ROLE_CARDS.map((role) => (
+              <InfoCard
+                key={role.role}
+                title={role.title}
+                description={role.summary}
+                footer={
+                  <ul className="text-xs text-slate-500">
+                    {role.examples.map((example) => (
+                      <li key={example}>• {example}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="space-y-10">
+          <SectionHeader
+            title="What you will learn"
+            subtitle="Core concepts, responsible usage, and how to build AI-ready workflows."
+          />
+          <div className="grid gap-6 md:grid-cols-3">
+            {OVERVIEW_HIGHLIGHTS.map((item) => (
+              <InfoCard
+                key={item.id}
+                title={item.title}
+                description={item.summary}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
     </div>
   );
 }
